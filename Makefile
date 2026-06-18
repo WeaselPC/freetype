@@ -32,12 +32,9 @@ DEFINES += -DFT2_BUILD_LIBRARY -D_CRT_SECURE_NO_WARNINGS -D_CRT_NONSTDC_NO_WARNI
 INCLUDES += -I. -Iinclude
 FORCE_INCLUDE +=
 ALL_CPPFLAGS += $(CPPFLAGS) -MD -MP $(DEFINES) $(INCLUDES)
-ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64
-ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64
 ALL_RESFLAGS += $(RESFLAGS) $(DEFINES) $(INCLUDES)
 LIBS +=
 LDDEPS +=
-ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -s
 LINKCMD = $(AR) -rcs "$@" $(OBJECTS)
 define PREBUILDCMDS
 endef
@@ -50,11 +47,25 @@ ifeq ($(config),debug_x64)
 TARGETDIR = bin/Debug-linux-x86_64/freetype
 TARGET = $(TARGETDIR)/libfreetype.a
 OBJDIR = bin-int/Debug-linux-x86_64/freetype
+ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64
+ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64
+ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -s
 
 else ifeq ($(config),release_x64)
 TARGETDIR = bin/Release-linux-x86_64/freetype
 TARGET = $(TARGETDIR)/libfreetype.a
 OBJDIR = bin-int/Release-linux-x86_64/freetype
+ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64
+ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64
+ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -s
+
+else ifeq ($(config),dist_x64)
+TARGETDIR = bin/Dist-linux-x86_64/freetype
+TARGET = $(TARGETDIR)/libfreetype.a
+OBJDIR = bin-int/Dist-linux-x86_64/freetype
+ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -flto -O2 -g
+ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -flto -O2 -g
+ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -flto
 
 endif
 
