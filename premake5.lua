@@ -47,3 +47,14 @@ project "freetype"
         "_CRT_SECURE_NO_WARNINGS",
         "_CRT_NONSTDC_NO_WARNINGS",
     }
+
+    -- Pin the CRT per config to match the workspace (Debug → /MDd, Release/Dist → /MD). Without this,
+    -- premake defaults the runtime to Release for every config → /MD in Debug → RuntimeLibrary /
+    -- _ITERATOR_DEBUG_LEVEL link mismatch against the /MDd Debug build.
+    filter "configurations:Debug"
+        runtime "Debug"
+        symbols "On"
+    filter "configurations:Release or configurations:Dist"
+        runtime "Release"
+        optimize "On"
+    filter {}
